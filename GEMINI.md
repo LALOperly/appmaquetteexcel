@@ -15,6 +15,16 @@ This is a **Python desktop application** built with **Tkinter** designed to mana
     *   Identifies records present in both, or unique to either file.
     *   Generates a detailed comparison report and an Excel result file.
 
+3.  **Batch Processing:**
+    *   Processes multiple Excel files from a source directory in a single operation.
+    *   Saves processed results to a specified destination directory.
+    *   Real-time progress tracking and detailed operation logging.
+
+4.  **Analytics & Reporting:**
+    *   **Visual Dashboard:** Real-time charts showing distribution of matches, non-matches, and suggestions.
+    *   **PDF Export:** Generates professional PDF reports including summary statistics, visual charts, and detailed lists of discrepancies.
+    *   **Data Preview:** Integrated interactive preview of Excel files directly within the application.
+
 # Architecture & Key Files
 
 The project follows a modular structure separating GUI, database interaction, and business logic.
@@ -22,9 +32,13 @@ The project follows a modular structure separating GUI, database interaction, an
 *   **`app_matcher.py`**: The main entry point. Sets up the Tkinter GUI, manages the application lifecycle, tabs, and threading for background tasks.
 *   **`database_manager.py`**: Manages the MySQL database connection using `mysql-connector-python`. Reads configuration from `config.json`.
 *   **`excel_matcher.py`**: Contains the logic for the "Database Reconciliation" feature. It processes the input DataFrame, queries the DB, and formats the output.
-*   **`excel_comparator.py`**: Handles the logic for comparing two Excel files (logic implied, file present).
-*   **`config.json`**: Configuration file for database connection settings (host, user, password, database).
-*   **`requirements.txt`**: Lists Python dependencies (`pandas`, `mysql-connector-python`, `openpyxl`, `tkintertable`).
+*   **`excel_comparator.py`**: Handles the logic for comparing two Excel files.
+*   **`analytics_dashboard.py`**: Manages the creation and updates of visual charts using Matplotlib.
+*   **`pdf_generator.py`**: Handles PDF report generation using `reportlab` and integrated chart images.
+*   **`utils.py`**: Provides logging utilities and common helper functions.
+*   **`gui/`**: Directory containing the Tkinter interface components, organized into specialized tabs (Reconciliation, Comparison, Batch, etc.).
+*   **`config.json`**: Configuration file for database connection settings.
+*   **`requirements.txt`**: Lists Python dependencies (`pandas`, `mysql-connector-python`, `openpyxl`, `matplotlib`, `reportlab`, `thefuzz`, `Pillow`).
 
 # Setup & Usage
 
